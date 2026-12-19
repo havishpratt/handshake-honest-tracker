@@ -116,15 +116,14 @@ export function App() {
             ))}
             {unsent.slice(0, SHOWN).map((job) => {
               const days = daysUntil(job.deadline)
-              const unfinished = job.latest.kind === 'incomplete'
               return (
                 <article key={job.id}>
-                  <div className="what"><b>{unfinished ? 'Finish your application to' : 'Did you apply to'} {job.company}{unfinished ? '' : '?'}</b>
+                  <div className="what"><b>Did you finish your application with {job.company}?</b>
                     <span>{job.role} · <em className={days <= 3 ? 'due soon' : 'due'}>{dueText(days)}</em>
-                      {unfinished ? ' · They emailed to say it’s incomplete' : state.connected ? ' · No confirmation email found' : ' · You opened their site'}</span></div>
+                      {job.latest.kind === 'incomplete' ? ' · They emailed to say it’s incomplete' : state.connected ? ' · No confirmation email found' : ' · You opened their site'}</span></div>
                   <div className="actions">
                     <button className="btn" onClick={() => report(job, 'applied', `${job.company} moved to Applied`)}>Yes, I applied</button>
-                    <button className="btn dark" onClick={() => goToSite(job)}>{unfinished ? 'Finish it' : 'No, finish it'} <Icon name="out" size={16} /></button>
+                    <button className="btn dark" onClick={() => goToSite(job)}>Finish application <Icon name="out" size={16} /></button>
                   </div>
                 </article>
               )

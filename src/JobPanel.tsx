@@ -23,7 +23,7 @@ export function JobPanel({ job, inbox, onApplied, onContinue, onAccept, onWrong,
         {(unsent || job.status === 'saved') && <span className={days <= 3 ? 'due soon' : 'due'}>{dueText(days)}</span>}</div>
       <div className="actions">
         {unsent && <button className="btn dark" onClick={onApplied}>Yes, I applied</button>}
-        {job.status === 'started' && <button className="btn" onClick={onContinue}>Continue application <Icon name="out" size={16} /></button>}
+        {job.status === 'started' && <button className="btn" onClick={onContinue}>Finish application <Icon name="out" size={16} /></button>}
         {job.status === 'saved' && <button className="btn dark" onClick={onContinue}>Apply <Icon name="out" size={16} /></button>}
         {job.status === 'offer' && <button className="btn dark" onClick={onAccept}>I accepted this offer</button>}
       </div>

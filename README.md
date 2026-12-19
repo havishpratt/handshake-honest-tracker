@@ -2,6 +2,8 @@
 
 A prototype of Handshake's job tracker for students. It separates applications you **started** from ones you **sent**, and reads employer emails to keep each job up to date, from confirmation to offer.
 
+**[Open the live prototype](https://havishpratt.github.io/handshake-honest-tracker/)**
+
 Student project, not affiliated with Handshake. Every person, employer, job and email in it is made up.
 
 ![The tracker with email connected](docs/cover.png)

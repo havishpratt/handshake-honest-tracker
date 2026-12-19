@@ -29,8 +29,8 @@ function resolve(timeline: JobEvent[], deadline: string, now: Date) {
   let latest = timeline[0]
   for (const event of timeline) {
     let next: Status | null = null
-    if (event.kind === 'left_for_site') next = status === 'saved' ? 'started' : null
-    else if (event.kind === 'incomplete') next = status === 'saved' || status === 'started' ? 'started' : null
+    // A new visit makes an earlier "incomplete" out of date, so the tracker asks again.
+    if (event.kind === 'left_for_site' || event.kind === 'incomplete') next = status === 'saved' || status === 'started' ? 'started' : null
     // A late receipt must not pull an interview back to Applied.
     else if (event.kind === 'applied') next = status === 'saved' || status === 'started' ? 'applied' : null
     else if (isStage(event.kind)) next = 'interviewing'

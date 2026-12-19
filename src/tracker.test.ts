@@ -71,6 +71,14 @@ describe('tracking jobs', () => {
     expect(find(late, 'harbor').stage).toBe('onsite')
   })
 
+  it('asks again after a new visit to the employer’s site', () => {
+    const state = demo({ connected: true })
+    expect(find(state, 'alderway').latest.kind).toBe('incomplete')
+    const visited = state.jobs.map((j) => j.id === 'alderway'
+      ? { ...j, events: [...j.events, { kind: 'left_for_site' as const, source: 'handshake' as const, at: now.toISOString() }] } : j)
+    expect(find({ ...state, jobs: visited }, 'alderway')).toMatchObject({ status: 'started', latest: { kind: 'left_for_site' } })
+  })
+
   it('confirms a started job when its receipt arrives', () => {
     const state = demo({ connected: true })
     expect(find({ ...state, emails: [receiptFor(state.jobs[0], now)] }, 'northwind').status).toBe('applied')

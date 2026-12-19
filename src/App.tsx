@@ -58,7 +58,7 @@ export function App() {
   const report = (job: TrackedJob, kind: EventKind, text: string) => change({ jobs: withEvent(job.id, kind) }, text)
 
   const goToSite = (job: TrackedJob) => {
-    if (job.status === 'saved') change({ jobs: withEvent(job.id, 'left_for_site', 'handshake') }, `${job.company} moved to Started`)
+    change({ jobs: withEvent(job.id, 'left_for_site', 'handshake') }, job.status === 'saved' ? `${job.company} moved to Started` : `Opened ${job.company}’s application`)
     setOpen({ kind: 'site', id: job.id })
   }
   const submitOnSite = (job: TrackedJob) => {
@@ -121,11 +121,10 @@ export function App() {
                 <article key={job.id}>
                   <div className="what"><b>{unfinished ? 'Finish your application to' : 'Did you apply to'} {job.company}{unfinished ? '' : '?'}</b>
                     <span>{job.role} · <em className={days <= 3 ? 'due soon' : 'due'}>{dueText(days)}</em>
-                      {unfinished ? (job.latest.source === 'email' ? ' · They emailed to say it’s incomplete' : ' · You said it isn’t finished') : state.connected ? ' · No confirmation email found' : ' · You opened their site'}</span></div>
+                      {unfinished ? ' · They emailed to say it’s incomplete' : state.connected ? ' · No confirmation email found' : ' · You opened their site'}</span></div>
                   <div className="actions">
                     <button className="btn" onClick={() => report(job, 'applied', `${job.company} moved to Applied`)}>Yes, I applied</button>
-                    {!unfinished && <button className="btn" onClick={() => report(job, 'incomplete', `${job.company} stays in Started`)}>Not yet</button>}
-                    <button className="btn dark" onClick={() => goToSite(job)}>Continue <Icon name="out" size={16} /></button>
+                    <button className="btn dark" onClick={() => goToSite(job)}>{unfinished ? 'Finish it' : 'No, finish it'} <Icon name="out" size={16} /></button>
                   </div>
                 </article>
               )

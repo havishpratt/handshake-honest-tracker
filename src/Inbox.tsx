@@ -1,8 +1,7 @@
-import { useState } from 'react'
 import { EVENT_LABEL, longDate } from './labels'
 import { Modal } from './Modal'
 import type { ReadEmail } from './tracker'
-import type { Email, Job } from './types'
+import type { Job } from './types'
 
 function Verdict({ read, jobs }: { read: ReadEmail; jobs: Job[] }) {
   const { reading, jobId, needsAnswer } = read
@@ -28,24 +27,13 @@ export function ConnectDialog({ onConnect, onClose }: { onConnect: () => void; o
   )
 }
 
-export function InboxDialog({ inbox, jobs, onAdd, onDisconnect, onClose }: {
-  inbox: ReadEmail[]; jobs: Job[]; onAdd: (email: Email) => void; onDisconnect: () => void; onClose: () => void
+export function InboxDialog({ inbox, jobs, onDisconnect, onClose }: {
+  inbox: ReadEmail[]; jobs: Job[]; onDisconnect: () => void; onClose: () => void
 }) {
-  const [from, setFrom] = useState('Cinder Robotics Recruiting')
-  const [subject, setSubject] = useState('Next steps')
-  const [body, setBody] = useState('Hi Jordan, the team would like to invite you to a virtual onsite.')
   const newest = [...inbox].sort((a, b) => b.email.at.localeCompare(a.email.at))
   return (
     <Modal title="What the tracker read" side onClose={onClose}>
-      <form className="try" onSubmit={(e) => { e.preventDefault(); onAdd({ id: `test-${Date.now()}`, from, subject, body, at: new Date().toISOString() }) }}>
-        <h3>Try your own email</h3>
-        <label>From<input required value={from} onChange={(e) => setFrom(e.target.value)} /></label>
-        <label>Subject<input value={subject} onChange={(e) => setSubject(e.target.value)} /></label>
-        <label>Message<textarea required rows={3} value={body} onChange={(e) => setBody(e.target.value)} /></label>
-        <button className="btn dark">Read this email</button>
-        <p className="note">It stays in this browser. Use a company from the tracker.</p>
-      </form>
-      <ol className="mails" aria-live="polite">
+      <ol className="mails">
         {newest.map((read) => (
           <li key={read.email.id}>
             <div className="mail-top"><b>{read.email.from}</b><time>{longDate(read.email.at)}</time></div>

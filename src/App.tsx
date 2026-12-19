@@ -169,7 +169,6 @@ export function App() {
         change({ connected: true }, 'Email connected. Your tracker is up to date.')
       }} />}
       {open?.kind === 'inbox' && <InboxDialog inbox={inbox} jobs={state.jobs} onClose={() => setOpen(null)}
-        onAdd={(email) => change({ emails: [...state.emails, email] }, 'Email read')}
         onDisconnect={() => { setOpen(null); change({ connected: false }, 'Email disconnected. Its updates were removed.') }} />}
       {open?.kind === 'job' && selected && <JobPanel key={selected.id} job={selected} inbox={inbox} onClose={() => setOpen(null)}
         onApplied={() => { setOpen(null); report(selected, 'applied', `${selected.company} moved to Applied`) }}

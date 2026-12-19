@@ -22,7 +22,7 @@ Everything after applying is hard to see too. A coding test, a first round and a
 - **It asks when it isn't sure.** For example, when an email could be about either of two roles at the same company.
 - **Deadlines come first.** Unconfirmed applications are listed by what closes soonest.
 
-To try it: connect the demo inbox, open a job, then choose **See what it read** and write your own test email. Add `?view=loading`, `?view=error` or `?view=empty` to the address to see those states.
+To try it: connect the demo inbox, open a job to see its history, then choose **See what it read** to check every email. Add `?view=loading`, `?view=error` or `?view=empty` to the address to see those states.
 
 ## Run it
 
